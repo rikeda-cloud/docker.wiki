@@ -11,3 +11,6 @@ sudo dnf install -y fedora-workstation-repositories && \
 ```
 6. ホストOSにあるSSH設定ファイルをコピー
 7. opensslのインストール
+```
+sudo dnf install -y openssl
+```
