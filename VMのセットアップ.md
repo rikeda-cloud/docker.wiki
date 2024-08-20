@@ -23,5 +23,7 @@ sudo dnf remove docker-selinux && \
      sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && \
      sudo groupadd docker && \
      sudo usermod -aG docker $USER && \
-     sudo newgrp docker
+     sudo newgrp docker && \
+     sudo systemctl enable docker && \
+     sudo systemctl start docker
 ```
