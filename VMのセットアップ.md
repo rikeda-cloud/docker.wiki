@@ -5,12 +5,16 @@
 4. rebootし、ブートローダを選択して立ち上げ
 5. GoogleChromeをインストール&opensslのインストール
 ```
-sudo dnf install -y fedora-workstation-repositories && \ 
-    sudo dnf config-manager --set-enabled google-chrome && \
-    sudo dnf install -y google-chrome-stable openssl
+sudo dnf update && \
+     sudo dnf install -y fedora-workstation-repositories && \ 
+     sudo dnf config-manager --set-enabled google-chrome && \
+     sudo dnf install -y google-chrome-stable openssl
 ```
 6. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
 7. DockerComposeのインストール
 ```
-sudo dnf remove docker-selinux
+sudo dnf remove docker-selinux && \
+     sudo dnf -y install dnf-plugins-core && \
+     sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo && \
+     sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 ```
