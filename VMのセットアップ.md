@@ -15,10 +15,13 @@ sudo dnf update && \
      sudo dnf install -y google-chrome-stable openssl
 ```
 7. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
-8. DockerComposeのインストール
+8. DockerComposeのインストール&初期設定
 ```
 sudo dnf remove docker-selinux && \
      sudo dnf -y install dnf-plugins-core && \
      sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo && \
-     sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+     sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && \
+     sudo groupadd docker && \
+     sudo usermod -aG docker $USER && \
+     sudo newgrp docker
 ```
