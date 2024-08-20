@@ -1,6 +1,6 @@
 # VMにFedoraを導入
 1. Fedora公式IOSイメージをサイトからダウンロード
-2. VMで40GB程度でFedoraOSで立ち上げ
+2. VMでメモリ半分、CPU半分、40GB程度でFedoraOSで立ち上げ
 3. GUIでFedoraをインストール
 4. rebootし、ブートローダを選択して立ち上げ
 5. クリップボードの設定
