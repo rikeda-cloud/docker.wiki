@@ -9,4 +9,4 @@ sudo dnf install -y fedora-workstation-repositories && \
     sudo dnf config-manager --set-enabled google-chrome && \
     sudo dnf install -y google-chrome-stable openssl
 ```
-6. ホストOSにあるSSH設定ファイルをコピー
+6. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
