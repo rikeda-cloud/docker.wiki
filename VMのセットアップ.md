@@ -12,6 +12,5 @@ sudo dnf install -y fedora-workstation-repositories && \
 6. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
 7. DockerComposeのインストール
 ```
-sudo dnf remove docker-selinux && \
-    
+sudo dnf remove docker-selinux
 ```
