@@ -9,9 +9,8 @@ VirtualBox -> General -> Advanced -> Shared Clipboard -> Bidirectional
 ```
 6. GoogleChromeをインストール&opensslのインストール
 ```
-sudo dnf update && \
-     sudo dnf install -y fedora-workstation-repositories && \ 
-     sudo dnf config-manager --set-enabled google-chrome && \
+sudo dnf install -y fedora-workstation-repositories && \ 
+     sudo dnf -y config-manager --set-enabled google-chrome && \
      sudo dnf install -y google-chrome-stable openssl
 ```
 7. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
