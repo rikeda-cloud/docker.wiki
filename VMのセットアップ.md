@@ -20,7 +20,6 @@ sudo dnf remove docker-selinux && \
      sudo dnf -y install dnf-plugins-core && \
      sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo && \
      sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && \
-     sudo groupadd docker && \
      sudo usermod -aG docker $USER && \
      sudo newgrp docker && \
      sudo systemctl enable docker && \
