@@ -7,11 +7,11 @@
 ```
 VirtualBox -> General -> Advanced -> Shared Clipboard -> Bidirectional
 ```
-6. GoogleChromeをインストール&opensslのインストール
+6. GoogleChrome&openssl&gitのインストール
 ```
 sudo dnf install -y fedora-workstation-repositories && \ 
      sudo dnf -y config-manager --set-enabled google-chrome && \
-     sudo dnf install -y google-chrome-stable openssl
+     sudo dnf install -y google-chrome-stable openssl git
 ```
 7. ホストOSにあるSSH設定ファイルをコピー(リポジトリをgit cloneできれば何でも良い)
 8. DockerComposeのインストール&初期設定
