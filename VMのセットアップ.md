@@ -23,3 +23,10 @@ sudo dnf -y install dnf-plugins-core && \
      sudo systemctl enable docker && \
      reboot
 ```
+
+# その他のsetup
+* 認証用のファイル作成
+* ~/data/の作成
+* gitのssh-keyのコピー
+* git cloneし、Dockerのキャッシュの作成
+* /etc/hostsファイル内に使用するドメインをセット
