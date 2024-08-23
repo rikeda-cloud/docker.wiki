@@ -25,7 +25,7 @@ sudo dnf -y install dnf-plugins-core && \
 ```
 
 # その他のsetup
-* 認証用のファイル作成
+* 認証用のファイル作成とローカルへのコピー
 * ~/data/の作成
 * gitのssh-keyのコピー
 * git cloneし、Dockerのキャッシュの作成
