@@ -13,5 +13,8 @@ Client <- 21:21 <- FTP(FTPが接続を待ち受けるポート番号(10001)を�
 Client -> 10001:10001 -> FTP(Client側からデータ転送用のコネクションを確立)
 ```
 
+# ftp localhostでの挙動
+* vsftpdはサーバの外部IPアドレスまたは内部のDockerコンテナのIPアドレスを使用してパッシブモードの接続を確立する。<br>ホストのlocalhost（127.0.0.1）を指定して接続した場合<br>サーバが異なるIPアドレス（例えば、コンテナの内部IPアドレス）をクライアントに通知してしまうと、ホストからの接続がうまくいかなくなる。
+
 # Links
 [FTPのpassiveモード(PASVモード)とは何ですか？](https://www.rtpro.yamaha.co.jp/RT/FAQ/TCPIP/ftp-passive-mode.html)
