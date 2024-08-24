@@ -26,6 +26,7 @@ sudo dnf -y install dnf-plugins-core && \
 ```
 mkdir ~/.ssh/
 ssh-keyを ~/.ssh/id_rsaにコピー
+chmod 600 ~/.ssh/id_rsa
 ```
 
 # その他のsetup
