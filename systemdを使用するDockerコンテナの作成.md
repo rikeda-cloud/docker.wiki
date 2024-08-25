@@ -28,3 +28,10 @@ RUN apt-get update && apt-get -y install \
 
 ENTRYPOINT ["/bin/systemd"] # ENTRYPOINTをsystemdにし、PID1のプロセスをsystemdにする。
 ```
+
+# PID1問題とは
+
+
+# その他のPID1問題を解決するinitプロセス
+* 軽量init・・・docker-compose.ymlファイル内で`init: true`にするとPID1に軽量initプロセスが使用される
+* /sbin/init・・・少し古いコンテナOS(CentOS6系など)ではinitを使う場合に/sbin/initを指定していた。新しいコンテナOSでは/sbin/initはsystemdへのシンボリックリンクとなっている。
