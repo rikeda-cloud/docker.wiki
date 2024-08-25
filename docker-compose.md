@@ -1,3 +1,7 @@
+# docker composeとは
+* 複数コンテナを手動で１つずつ起動・連携・管理するのは手間がかかる。メンテナンスも大変になる。
+* 複数のDockerコンテナの定義を１つのYAMLファイルで定義し、Dockerコンテナを一括で構築・連携・管理できるツールがDockerCompose
+
 # docker-composeの使い方
 * `docker compose {-f /path/to/docker-compose.yml} up {オプション}`<br>docker-compose.ymlに記述された内容でコンテナを立ち上げる<br>(fオプション無しの場合、カレントディレクトリのdocker-compose.ymlファイルが使用される)
 
