@@ -1,3 +1,29 @@
+# docker-composeの使い方
+* `docker compose {-f /path/to/docker-compose.yml} up {オプション}`<br>docker-compose.ymlに記述された内容でコンテナを立ち上げる<br>(fオプション無しの場合、カレントディレクトリのdocker-compose.ymlファイルが使用される)
+
+|名前|説明|
+|:--:|:--:|
+|`-d`|バックグランド実行|
+|`--no-color`|白黒画面で表示|
+|`--no-deps`|リンクしたサービスを表示しない|
+|`--force-recreate`|設定やイメージに変更がなくても、コンテナを再生成する|
+|`--no-build`|イメージが見つからなくてもビルドしない|
+|`--build`|コンテナを開始前にイメージをビルドする|
+|`--abort-on-container-exit`|コンテナが１つでも停止したら全てのコンテナを停止|
+|`-t`|コンテナを停止する時のタイムアウト秒数|
+|`--remove-orphans`|定義ファイルで定義されていないサービス用のコンテナ削除|
+|`--scale`|コンテナの数を変える|
+
+* `docker compose {-f /path/to/docker-compose.yml} down {オプション}`<br>docker-compose.ymlに記述された内容でコンテナとネットワークを停止・削除。ボリュームとイメージは削除しない。
+
+|名前|説明|
+|:--:|:--:|
+|`--rmi`|削除時にイメージも削除する|
+|`-v`|削除時にボリュームも削除する|
+|`--remove-orphans`|定義ファイルで定義していないサービスのコンテナも削除|
+
+* `docker compose {-f /path/to/docker-compose.yml} stop {オプション}`<br>docker-compose.ymlに記述された内容でコンテナを停止
+
 # docker composeのコマンド一覧
 |名前|説明|
 |:--:|:--:|
