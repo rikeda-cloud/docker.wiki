@@ -49,9 +49,10 @@ keyUsage = keyCertSign, cRLSign                     // 証明書の署名、証�
 8. Client <- Server [共通鍵でペイロードを暗号化しレスポンス]
 以降、一定時間コネクションが維持される
 ```
-生成した[server.key, server.crt, ca.key, ca.crt]の使い道
+生成した[server.key, server.crt, server.csr ca.key, ca.crt]の使い道
 * server.key・・・工程6
 * server.crt・・・工程2・5
+* server.csr・・・認証局へのサーバ証明書発行申請時に使用される
 * ca.key・・・・・認証局の証明書作成時
 * ca.crt・・・・・工程3・4
 
