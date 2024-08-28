@@ -51,7 +51,7 @@ keyUsage = keyCertSign, cRLSign                     // 証明書の署名、証�
 ```
 生成した[server.key, server.crt, ca.key, ca.crt]の使い道
 * server.key・・・工程6
-* server.crt・・・工程2
+* server.crt・・・工程2・5
 * ca.key・・・・・認証局の証明書作成時
 * ca.crt・・・・・工程3・4
 
