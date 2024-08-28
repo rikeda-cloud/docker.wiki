@@ -1,35 +1,34 @@
 # 証明書、秘密鍵の作成
 1. 証明書作成時のconfigファイルを準備しておく
 ```
-# openssl.conf
-[req]
-default_bits        = 2048
-default_keyfile     = server.key
-distinguished_name = req_distinguished_name
-req_extensions      = req_ext
-x509_extensions     = v3_ca
-prompt = no
+[req]                                        // openssl reqコマンド実行時に参照される設定を定義
+default_bits        = 2048                   // 証明書の鍵の長さ。RSA鍵を使用
+default_keyfile     = server.key             // 生成される秘密鍵の名前
+distinguished_name = req_distinguished_name  // prompt=no(非対話形式)の場合のpolicy情報を定義するブロックを指定
+req_extensions      = req_ext                // CSRに追加する拡張情報を定義するブロックを指定
+x509_extensions     = v3_ca                  // CRTに含めたい拡張情報を定義するブロックを指定
+prompt = no                                  // 対話形式で実行するか
 
-[req_distinguished_name]
-C = JP
-ST = Minato
-L = Shinjuku
-O = 42tokyo
-OU = IT
-CN = rikeda.42.fr
+[req_distinguished_name]    // 証明書の識別名フィールド
+C = JP                      // 国コード
+ST = Tokyo                  // 都道府県
+L = Shinjuku                // 市区町村
+O = 42tokyo                 // 組織名
+OU = IT                     // 部署名
+CN = rikeda.42.fr           // 証明書のホスト名またはドメイン名
 
-[ req_ext ]
-subjectAltName = @alt_names
+[ req_ext ]                  // CSRに含める拡張情報
+subjectAltName = @alt_names  // 代替名のリストを定義するエントリを指定
 
 [ alt_names ]
-DNS.1 = rikeda-cloud.com
-DNS.2 = www.rikeda-cloud.com
+DNS.1 = rikeda.42.fr
+DNS.2 = bonus.rikeda.42.fr
 
-[ v3_ca ]
-subjectKeyIdentifier=hash
-authorityKeyIdentifier=keyid:always,issuer:always
-basicConstraints=CA:TRUE
-keyUsage = keyCertSign, cRLSign
+[ v3_ca ]                                           // CA証明書に必要な拡張情報
+subjectKeyIdentifier=hash                           // 証明書の主体キー識別子として、キーのハッシュ値を使用
+authorityKeyIdentifier=keyid:always,issuer:always   // 証明書チェーンの検証に使用
+basicConstraints=CA:TRUE                            // 証明書がCA証明書であり、他の証明書を発行する権限を持つことを示す
+keyUsage = keyCertSign, cRLSign                     // 証明書の署名、証明書執行リストの署名に使用可能であることを示す
 ```
 
 2. `openssl genrsa -out ca.key 2048` オレオレ認証局の秘密鍵を生成
@@ -74,3 +73,6 @@ http {
 1. `sudo cp server.crt ca.crt /etc/pki/ca-trust/source/anchors/` 証明書を適切なディレクトリに配置
 2. `sudo update-ca-trust` 証明書の設定を更新
 3. Chromeの`chrome://settings/certificates` にアクセスし、server.crtファイルとca.crtファイルを登録する
+
+# Links
+* [認証局を使用した証明書の発行フロー](https://musicscience37.gitlab.io/til/security_network/openssl/sample_tls_cert.html)
