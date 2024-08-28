@@ -53,7 +53,7 @@ keyUsage = keyCertSign, cRLSign                     // 証明書の署名、証�
 * server.key・・・工程6
 * server.crt・・・工程2
 * ca.key・・・・・認証局の証明書作成時
-* ca.crt・・・・・工程4
+* ca.crt・・・・・工程3・4
 
 # NGINXでのTLSの設定
 ```
