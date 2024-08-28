@@ -43,6 +43,8 @@ Client -> Server [ブラウザ等でhttps通信を開始]
 Client <- Server [サーバ証明書を送信]
 Client -> CA     [サーバ証明書を発行した認証局が適切かをルート認証局から再帰的に確認する]
 Client <- CA     [サーバ証明書を発行した認証局の公開鍵を用いてサーバ証明書を複号する]
+Client -> Server [Client側で共通鍵を生成し、サーバ証明書内に含まれるサーバの公開鍵で共通鍵を暗号化して送信]
+Client -- Server [サーバの秘密鍵で暗号化された共通鍵を複号]
 Client -> Server [複号したサーバ証明書内に含まれる共通鍵でペイロードを暗号化しリクエスト]
 Client <- Server [共通鍵を用いてペイロードを暗号化しレスポンス]
 以降、一定時間コネクションが維持される
@@ -90,3 +92,4 @@ http {
 
 # Links
 * [認証局を使用した証明書の発行フロー](https://musicscience37.gitlab.io/til/security_network/openssl/sample_tls_cert.html)
+* [SSL/TLS](https://www.infraexpert.com/study/security7.html)
