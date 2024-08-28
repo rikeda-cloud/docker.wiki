@@ -46,22 +46,25 @@ events {
 }
 
 http {
-    include       mime.types;
-    default_type  application/octet-stream;
-    sendfile        on;
+    include       mime.types;                # ファイル拡張子に応じた適切なMIMEタイプを設定
+    default_type  application/octet-stream;  # MIMEタイプが特定されない場合にapplication/octet-streamに設定
+    sendfile        on;                      # OSのsendfileシステムコールを使ってファイルを送信
     keepalive_timeout  65;
 
     server {
-        listen       443 ssl http2;
+        listen       443 ssl http2;                      # サーバーがSSL/TLS(HTTPS)でポート443をリッスンし、HTTP/2プロトコルを使用
         server_name  rikeda.42.fr;
         root /var/www/html/;
-        ssl_certificate /etc/nginx/certs/server.crt;
-        ssl_certificate_key /etc/nginx/certs/server.key;
-        ssl_protocols TLSv1.2 TLSv1.3;
-        ssl_prefer_server_ciphers off;
+        ssl_certificate /etc/nginx/certs/server.crt;     # SSL/TLS証明書のパスを指定。HTTPS接続で証明書が使用される
+        ssl_certificate_key /etc/nginx/certs/server.key; # SSL/TLS証明書に対応する秘密鍵のパスを指定
+        ssl_protocols TLSv1.2 TLSv1.3;                   # SSL/TLSプロトコルを指定
+        ssl_prefer_server_ciphers off;                   # クライアントが提示した暗号スイートを優先する設定。onにするとサーバー側を優先
+
+        # 使用する暗号スイートのリストを設定
         ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384';
-        http2_max_field_size 16k;
-        http2_max_header_size 16k;
+
+        http2_max_field_size 16k;                        # HTTP/2のリクエストヘッダーのフィールドの最大サイズを設定
+        http2_max_header_size 16k;                       # HTTP/2のリクエストヘッダー全体の最大サイズを16KBに設定
 
         location / {
             index index.html;
