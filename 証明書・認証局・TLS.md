@@ -37,6 +37,17 @@ keyUsage = keyCertSign, cRLSign                     // 証明書の署名、証�
 5. `openssl req -new -x509 -days 365 -key ca.key -out ca.crt -subj "/C=JP/ST=Tokyo/L=Minato/O=Example/OU=IT/CN=Example CA"` 認証局の証明書を生成
 6. `openssl x509 -req -days 365 -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -extfile openssl.cnf -extensions req_ext` サーバ証明書を生成
 
+# HTTPS通信に置けるTLS通信フロー
+```
+Client -> Server [ブラウザ等でhttps通信を開始]
+Client <- Server [サーバ証明書を送信]
+Client -> CA     [サーバ証明書を発行した認証局が適切かをルート認証局から再帰的に確認する]
+Client <- CA     [サーバ証明書を発行した認証局の公開鍵を用いてサーバ証明書を複号する]
+Client -> Server [複号したサーバ証明書内に含まれる共通鍵でペイロードを暗号化しリクエスト]
+Client <- Server [共通鍵を用いてペイロードを暗号化しレスポンス]
+以降、一定時間コネクションが維持される
+```
+
 # NGINXでのTLSの設定
 ```
 worker_processes  1;
