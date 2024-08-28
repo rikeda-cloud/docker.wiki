@@ -34,3 +34,4 @@ chmod 600 ~/.ssh/id_rsa
 * ~/data/の作成
 * git cloneし、Dockerのキャッシュの作成
 * /etc/hostsファイル内に使用するドメインをセット
+* chromeのセキュリティ設定で自動HTTPS補完機能をOFFにする
