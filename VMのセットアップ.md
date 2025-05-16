@@ -10,7 +10,7 @@ VirtualBox -> General -> Advanced -> Shared Clipboard -> Bidirectional
 6. ホスト側に必要なパッケージのインストール
 ```
 sudo dnf install -y fedora-workstation-repositories && \ 
-     sudo dnf -y config-manager --set-enabled google-chrome && \
+     sudo dnf -y config-manager setopt google-chrome.enabled=1  && \
      sudo dnf install -y google-chrome-stable openssl git make htop ftp
 ```
 7. DockerComposeのインストール&初期設定
