@@ -16,7 +16,7 @@ sudo dnf install -y fedora-workstation-repositories && \
 7. DockerComposeのインストール&初期設定
 ```
 sudo dnf -y install dnf-plugins-core && \
-     sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo && \
+     sudo and config-manager addrepo —from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo && \
      sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && \
      sudo usermod -aG docker $USER && \
      sudo systemctl enable docker && \
